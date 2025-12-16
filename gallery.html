@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>گالری تصاویر | آروند</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Masonry CSS for Gallery */
+        .masonry-grid { column-count: 1; column-gap: 1.5rem; }
+        @media (min-width: 640px) { .masonry-grid { column-count: 2; } }
+        @media (min-width: 1024px) { .masonry-grid { column-count: 3; } }
+        .masonry-item { break-inside: avoid; margin-bottom: 1.5rem; }
+    </style>
+</head>
+<body class="antialiased font-vazir bg-white">
+
+    <!-- Header (Consistent) -->
+    <div id="mobile-menu-overlay" class="fixed inset-0 bg-black/95 z-[60] transform translate-x-full md:hidden flex flex-col items-center justify-center gap-6 backdrop-blur-xl">
+        <button id="close-mobile-menu" class="absolute top-6 left-6 text-white text-3xl hover:text-red-500 transition-colors"><i class="fa-solid fa-xmark"></i></button>
+        <img src="logo.png" class="w-20 mb-4 brightness-0 invert">
+        <a href="index.html" class="mobile-link text-2xl font-bold text-white hover:text-primary transition-colors">خانه</a>
+        <a href="products.html" class="mobile-link text-2xl font-bold text-white hover:text-primary transition-colors">محصولات</a>
+        <a href="gallery.html" class="mobile-link text-2xl font-bold text-white hover:text-primary transition-colors">گالری</a>
+        <a href="about.html" class="mobile-link text-2xl font-bold text-white hover:text-primary transition-colors">درباره ما</a>
+        <a href="contact.html" class="px-8 py-3 bg-primary text-white rounded-xl font-bold shadow-lg shadow-green-500/40 mt-4">تماس و مشاوره</a>
+    </div>
+
+    <!-- Header -->
+    <header id="header" class="fixed w-full top-0 z-50 transition-all duration-300 border-b border-white/20">
+        <div class="absolute inset-0 bg-white/70 backdrop-blur-xl -z-10"></div>
+        <div class="container mx-auto px-6 py-3 md:py-4 flex justify-between items-center">
+            
+            <div class="flex items-center gap-3">
+                <img src="logo.png" alt="Logo" class="h-10 md:h-14 w-auto object-contain drop-shadow-md hover:scale-105 transition-transform">
+                <div class="flex flex-col">
+                    <span class="text-[8px] md:text-[10px] font-bold text-green-700 tracking-wider uppercase opacity-80">Armaghan Sabz</span>
+                    <span class="text-xl md:text-2xl font-black bg-gradient-to-r from-green-800 via-primary to-green-600 text-transparent bg-clip-text leading-none drop-shadow-sm">آروند</span>
+                </div>
+            </div>
+            
+            <nav class="hidden md:flex gap-6 lg:gap-8 font-bold text-gray-700 items-center">
+                <a href="index.html" class="nav-link relative py-2 text-primary">خانه</a>
+ <div class="relative group h-full flex items-center cursor-pointer">
+                    <span class="hover:text-primary transition-colors flex items-center gap-1 py-1">
+                        محصولات
+                        <i class="fa-solid fa-chevron-down text-[10px] transition-transform group-hover:rotate-180"></i>
+                    </span>
+                    <div class="absolute top-full right-0 w-56 bg-white/90 backdrop-blur-2xl rounded-2xl shadow-[0_20px_40px_-10px_rgba(0,0,0,0.15)] border border-white p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-4 group-hover:translate-y-0">
+                        <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-green-50 text-gray-700 hover:text-primary transition-all">
+                            <span class="w-8 h-8 rounded-lg bg-green-100 text-primary flex items-center justify-center text-xs"><i class="fa-solid fa-flask"></i></span>
+                            <span class="text-sm font-bold">کودهای شیمیایی</span>
+                        </a>
+                        <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-green-50 text-gray-700 hover:text-primary transition-all">
+                            <span class="w-8 h-8 rounded-lg bg-red-100 text-red-500 flex items-center justify-center text-xs"><i class="fa-solid fa-bug"></i></span>
+                            <span class="text-sm font-bold">سموم دفع آفات</span>
+                        </a>
+                    </div>
+                </div>                <a href="gallery.html" class="nav-link relative py-2 hover:text-primary transition-colors">گالری تصاویر</a>
+                <a href="about.html" class="nav-link relative py-2 hover:text-primary transition-colors">درباره ما</a>
+                <a href="contact.html" class="nav-link relative py-2 hover:text-primary transition-colors">تماس با ما</a>
+            </nav>
+
+            <a href="contact.html" class="hidden md:flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-primary to-green-600 text-white rounded-xl shadow-lg shadow-green-500/30 hover:shadow-green-500/50 hover:-translate-y-1 transition-all duration-300 font-bold text-sm group">
+                <span>مشاوره رایگان</span>
+                <i class="fa-solid fa-headset group-hover:rotate-12 transition-transform"></i>
+            </a>
+            
+            <button id="mobile-menu-btn" class="md:hidden text-green-800 text-2xl p-2 bg-green-50 rounded-lg">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="pt-32 pb-12 container mx-auto px-6">
+        <div class="text-center mb-16">
+            <h1 class="text-4xl font-black text-main">گالری <span class="text-primary">افتخارات</span></h1>
+            <p class="text-gray-500 mt-2">تصاویری از باغات نمونه، سمینارها و خط تولید</p>
+        </div>
+
+        <div class="masonry-grid">
+            <!-- Image 1 -->
+            <div class="masonry-item relative group rounded-2xl overflow-hidden cursor-zoom-in" onclick="openLightbox(this)">
+                <img src="image/slider.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white font-bold">
+                    <i class="fa-solid fa-magnifying-glass-plus text-3xl"></i>
+                </div>
+            </div>
+             <!-- Image 2 (Tall) -->
+             <div class="masonry-item relative group rounded-2xl overflow-hidden cursor-zoom-in" onclick="openLightbox(this)">
+                <img src="image/slider orginal.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white font-bold">
+                    <i class="fa-solid fa-magnifying-glass-plus text-3xl"></i>
+                </div>
+            </div>
+             <!-- Image 3 -->
+             <div class="masonry-item relative group rounded-2xl overflow-hidden cursor-zoom-in" onclick="openLightbox(this)">
+                <img src="image/slider abyary.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-110">
+                 <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white font-bold">
+                    <i class="fa-solid fa-magnifying-glass-plus text-3xl"></i>
+                </div>
+            </div>
+            <!-- Image 4 -->
+            <div class="masonry-item relative group rounded-2xl overflow-hidden cursor-zoom-in" onclick="openLightbox(this)">
+                <img src="image/slider khoshe.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-110">
+                 <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white font-bold">
+                    <i class="fa-solid fa-magnifying-glass-plus text-3xl"></i>
+                </div>
+            </div>
+             <!-- Image 5 -->
+             <div class="masonry-item relative group rounded-2xl overflow-hidden cursor-zoom-in" onclick="openLightbox(this)">
+                <img src="image/slider hand.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-110">
+                 <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white font-bold">
+                    <i class="fa-solid fa-magnifying-glass-plus text-3xl"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 z-[100] hidden bg-black/95 items-center justify-center p-4" onclick="closeLightbox()">
+        <img id="lightbox-img" src="" class="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl animate-tada">
+        <button class="absolute top-6 right-6 text-white text-4xl"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Inline script specific for gallery simple lightbox
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        
+        function openLightbox(el) {
+            const imgSrc = el.querySelector('img').src;
+            lightboxImg.src = imgSrc;
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+        }
+        function closeLightbox() {
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('flex');
+        }
+    </script>
+</body>
+</html>

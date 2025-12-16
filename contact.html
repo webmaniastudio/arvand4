@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تماس با آروند | مشاوره تخصصی</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased font-vazir bg-gray-50">
+
+    <!-- Header (Simple) -->
+    <header class="fixed w-full top-0 z-50 py-4 bg-white/80 backdrop-blur-xl border-b border-gray-100">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="logo.png" class="h-10 w-auto">
+                <span class="text-2xl font-black text-green-700">آروند</span>
+            </a>
+            <a href="index.html" class="flex items-center gap-2 text-gray-500 font-bold hover:text-primary transition-colors">
+                <span>بازگشت به خانه</span>
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+        </div>
+    </header>
+
+    <main class="pt-32 pb-20 container mx-auto px-6">
+        
+        <div class="text-center mb-16">
+            <h1 class="text-4xl md:text-6xl font-black text-main mb-4">ارتباط با <span class="text-primary">آروند</span></h1>
+            <p class="text-gray-500 text-lg">برای دریافت مشاوره تخصصی و ثبت سفارش با ما در تماس باشید</p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-10">
+            <!-- Contact Info Card -->
+            <div class="bg-white rounded-[2.5rem] p-8 md:p-12 shadow-xl border border-white">
+                <div class="space-y-8">
+                    
+                    <!-- Item -->
+                    <div class="flex items-start gap-6">
+                        <div class="w-16 h-16 bg-green-50 text-primary rounded-2xl flex items-center justify-center text-2xl flex-shrink-0">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">آدرس دفتر مرکزی</h3>
+                            <p class="text-gray-600 leading-7">کرمان، رفسنجان، شهرک صنعتی شماره ۱، بلوار خلیج فارس، خیابان سوم، پلاک ۱۲</p>
+                        </div>
+                    </div>
+
+                    <!-- Item -->
+                    <div class="flex items-start gap-6">
+                        <div class="w-16 h-16 bg-green-50 text-primary rounded-2xl flex items-center justify-center text-2xl flex-shrink-0">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">تلفن‌های تماس</h3>
+                            <div class="flex flex-col gap-2">
+                                <a href="tel:03434250000" class="text-gray-600 hover:text-primary font-bold dir-ltr text-right">034 - 3425 0000</a>
+                                <a href="tel:09123456789" class="text-gray-600 hover:text-primary font-bold dir-ltr text-right">0912 345 6789</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Socials -->
+                    <div class="pt-8 border-t border-gray-100">
+                        <h3 class="text-lg font-bold text-gray-800 mb-6">شبکه‌های اجتماعی</h3>
+                        <div class="flex gap-4">
+                            <a href="#" class="w-14 h-14 bg-gray-100 rounded-2xl flex items-center justify-center text-2xl text-gray-600 hover:bg-pink-500 hover:text-white transition-all"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" class="w-14 h-14 bg-gray-100 rounded-2xl flex items-center justify-center text-2xl text-gray-600 hover:bg-blue-500 hover:text-white transition-all"><i class="fa-brands fa-telegram"></i></a>
+                            <a href="#" class="w-14 h-14 bg-gray-100 rounded-2xl flex items-center justify-center text-2xl text-gray-600 hover:bg-green-500 hover:text-white transition-all"><i class="fa-brands fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Map -->
+            <div class="h-[400px] lg:h-auto bg-gray-200 rounded-[2.5rem] overflow-hidden shadow-inner relative">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3369.856956799052!2d55.9930!3d30.4070!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzDCsDI0JzI1LjIiTiA1NcKwNTknMzQuOCJF!5e0!3m2!1sen!2s!4v1633000000000!5m2!1sen!2s" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+                <div class="absolute bottom-6 right-6 left-6 bg-white/90 backdrop-blur-md p-4 rounded-xl shadow-lg border border-white">
+                    <p class="text-xs text-center font-bold text-gray-700">مسیریابی با اپلیکیشن‌های محبوب:</p>
+                    <div class="flex justify-center gap-4 mt-3">
+                        <a href="#" class="text-blue-500 font-bold text-sm hover:underline">نشان</a>
+                        <a href="#" class="text-green-600 font-bold text-sm hover:underline">بلد</a>
+                        <a href="#" class="text-red-500 font-bold text-sm hover:underline">گوگل مپ</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

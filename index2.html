@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ارمغان سبز آروند | محصولات کشاورزی تخصصی</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased overflow-x-hidden selection-custom font-vazir bg-gray-50">
+
+    <!-- Canvas for Background Particles -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Mobile Menu Overlay (NEW) -->
+    <div id="mobile-menu-overlay" class="fixed inset-0 bg-black/90 z-[60] transform translate-x-full transition-transform duration-300 md:hidden flex flex-col items-center justify-center gap-8 backdrop-blur-xl">
+        <button id="close-mobile-menu" class="absolute top-6 left-6 text-white text-3xl"><i class="fa-solid fa-xmark"></i></button>
+        <a href="#home" class="mobile-link text-2xl font-bold text-white hover:text-primary transition-colors">خانه</a>
+        <a href="#about" class="mobile-link text-2xl font-bold text-white hover:text-primary transition-colors">درباره ما</a>
+        <a href="#products" class="mobile-link text-2xl font-bold text-white hover:text-primary transition-colors">محصولات</a>
+        <a href="#process" class="mobile-link text-2xl font-bold text-white hover:text-primary transition-colors">خدمات</a>
+        <a href="contact.html" class="px-8 py-3 bg-primary text-white rounded-xl font-bold shadow-lg shadow-green-500/40">درخواست مشاوره</a>
+    </div>
+
+    <!-- Header -->
+    <header id="header" class="fixed w-full top-0 z-50 transition-all duration-300 border-b border-white/20">
+        <div class="absolute inset-0 bg-white/60 backdrop-blur-xl -z-10"></div>
+        <div class="container mx-auto px-6 py-3 md:py-4 flex justify-between items-center">
+            
+            <!-- Logo & Brand -->
+            <div class="flex items-center gap-3">
+                <img src="logo.png" alt="Logo" class="h-10 md:h-14 w-auto object-contain drop-shadow-md hover:scale-105 transition-transform">
+                <div class="flex flex-col">
+                    <span class="text-[8px] md:text-[10px] font-bold text-green-700 tracking-wider uppercase opacity-80">Armaghan Sabz</span>
+                    <!-- استایل جدید برای آروند -->
+                    <span class="text-xl md:text-2xl font-black bg-gradient-to-r from-green-800 via-primary to-green-600 text-transparent bg-clip-text leading-none drop-shadow-sm">آروند</span>
+                </div>
+            </div>
+            
+            <!-- Navigation (Desktop) -->
+            <nav class="hidden md:flex gap-8 font-bold text-gray-700 items-center">
+                <a href="#home" class="nav-link relative py-2 hover:text-primary transition-colors">خانه</a>
+                <a href="#about" class="nav-link relative py-2 hover:text-primary transition-colors">درباره ما</a>
+                
+                <!-- Products Dropdown -->
+                <div class="relative group h-full flex items-center cursor-pointer">
+                    <span class="hover:text-primary transition-colors flex items-center gap-1 py-1">
+                        محصولات
+                        <i class="fa-solid fa-chevron-down text-[10px] transition-transform group-hover:rotate-180"></i>
+                    </span>
+                    <div class="absolute top-full right-0 w-56 bg-white/90 backdrop-blur-2xl rounded-2xl shadow-[0_20px_40px_-10px_rgba(0,0,0,0.15)] border border-white p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-4 group-hover:translate-y-0">
+                        <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-green-50 text-gray-700 hover:text-primary transition-all">
+                            <span class="w-8 h-8 rounded-lg bg-green-100 text-primary flex items-center justify-center text-xs"><i class="fa-solid fa-flask"></i></span>
+                            <span class="text-sm font-bold">کودهای شیمیایی</span>
+                        </a>
+                        <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-green-50 text-gray-700 hover:text-primary transition-all">
+                            <span class="w-8 h-8 rounded-lg bg-red-100 text-red-500 flex items-center justify-center text-xs"><i class="fa-solid fa-bug"></i></span>
+                            <span class="text-sm font-bold">سموم دفع آفات</span>
+                        </a>
+                    </div>
+                </div>
+                <a href="#process" class="nav-link relative py-2 hover:text-primary transition-colors">خدمات</a>
+            </nav>
+
+            <!-- CTA (Updated Text) -->
+            <a href="contact.html" class="hidden md:flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-primary to-green-600 text-white rounded-xl shadow-lg shadow-green-500/30 hover:shadow-green-500/50 hover:-translate-y-1 transition-all duration-300 font-bold text-sm group">
+                <span>درخواست مشاوره</span>
+                <i class="fa-solid fa-headset group-hover:rotate-12 transition-transform"></i>
+            </a>
+            
+             <!-- Mobile Toggle -->
+             <button id="mobile-menu-btn" class="md:hidden text-green-800 text-2xl p-2">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center pt-24 md:pt-32 pb-10 overflow-hidden">
+        <!-- Background Blobs -->
+        <div class="absolute top-[-10%] right-[-5%] w-[300px] md:w-[600px] h-[300px] md:h-[600px] bg-green-200/40 rounded-full blur-[60px] md:blur-[100px] -z-10 animate-pulse-slow"></div>
+        <div class="absolute bottom-[-10%] left-[-10%] w-[250px] md:w-[500px] h-[250px] md:h-[500px] bg-yellow-100/50 rounded-full blur-[60px] md:blur-[100px] -z-10"></div>
+
+        <div class="container mx-auto px-6 grid md:grid-cols-2 gap-8 items-center">
+            
+            <!-- Text Content -->
+            <div class="space-y-6 md:space-y-8 z-10 text-center md:text-right relative">
+                
+                <div class="inline-block relative">
+                     <h1 class="text-5xl md:text-7xl lg:text-8xl font-black text-main leading-[1.2] tracking-tight">
+                        سلامت بـاغ شما<br>
+                        <span class="relative inline-block mt-2">
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-green-400 to-primary animate-gradient-text drop-shadow-sm">سـرمایه مـاست</span>
+                            <svg class="absolute -bottom-2 md:-bottom-4 left-0 w-full h-3 md:h-4 text-yellow-400 opacity-80" viewBox="0 0 200 9" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.00025 6.99997C25.7501 2.99999 56.5413 5.48093 72.8837 5.76086C89.2261 6.0408 116.358 1.63946 135.047 2.05962C153.737 2.47978 178.678 4.29969 198.006 3.59972" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+                        </span>
+                    </h1>
+                </div>
+                <p class="text-base md:text-xl text-gray-500 leading-8 md:leading-9 font-medium max-w-lg mx-auto md:mx-0">
+                    با <span class="text-primary font-bold">آروند</span>، کشاورزی را علمی تجربه کنید. فرمولاسیون‌های اختصاصی برای افزایش تناژ و کیفیت پسته ایران.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start pt-4 md:pt-6">
+                    <a href="#products" class="relative overflow-hidden px-8 py-4 bg-main text-white rounded-2xl shadow-xl shadow-gray-400/20 hover:shadow-2xl transition-all font-bold flex items-center justify-center gap-3 group">
+                        <span class="absolute inset-0 bg-primary transform translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out"></span>
+                        <span class="relative z-10">مشاهده محصولات</span>
+                        <i class="fa-solid fa-arrow-left text-xs relative z-10 transition-transform group-hover:-translate-x-1"></i>
+                    </a>
+                    <a href="#process" class="px-8 py-4 bg-white/50 backdrop-blur text-main border border-gray-200 rounded-2xl hover:border-primary hover:text-primary hover:bg-white transition-all font-bold flex items-center justify-center gap-2">
+                        خدمات ما
+                    </a>
+                </div>
+                
+                <!-- Trust Badge -->
+                <div class="pt-6 md:pt-8 flex items-center justify-center md:justify-start gap-4 opacity-80">
+                    <div class="flex -space-x-3 space-x-reverse">
+                        <div class="w-10 h-10 rounded-full border-2 border-white bg-gray-100"></div>
+                        <div class="w-10 h-10 rounded-full border-2 border-white bg-gray-200"></div>
+                        <div class="w-10 h-10 rounded-full border-2 border-white bg-gray-300 flex items-center justify-center text-[10px] font-bold">+1k</div>
+                    </div>
+                    <span class="text-xs font-bold text-gray-500">کشاورز راضی در سراسر ایران</span>
+                </div>
+            </div>
+            <!-- Slider (Desktop Only) -->
+            <div class="relative hidden md:block w-full h-[600px]">
+                <div class="w-full h-full bg-white p-2 rounded-[3rem] shadow-2xl rotate-2 hover:rotate-0 transition-transform duration-700 ease-out">
+                    <div class="hero-slider-container w-full h-full rounded-[2.5rem] overflow-hidden relative">
+                        <div class="hero-slide active" style="background-image: url('image/slider\ orginal.png');"></div>
+                        <div class="hero-slide" style="background-image: url('image/slider.png');"></div>
+                        <div class="hero-slide" style="background-image: url('image/slider\ abyary.png');"></div>
+                        <div class="hero-slide" style="background-image: url('image/slider\ hand.png');"></div>
+                        <div class="hero-slide" style="background-image: url('image/slider\ khoshe.png');"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none"></div>
+                        <div class="absolute bottom-8 right-8 flex gap-2 z-30">
+                             <button class="w-12 h-12 bg-white/10 backdrop-blur text-white border border-white/20 rounded-full hover:bg-white hover:text-black transition-all" onclick="prevSlide()"><i class="fa-solid fa-arrow-right"></i></button>
+                             <button class="w-12 h-12 bg-white/10 backdrop-blur text-white border border-white/20 rounded-full hover:bg-white hover:text-black transition-all" onclick="nextSlide()"><i class="fa-solid fa-arrow-left"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Arvand -->
+    <section id="about" class="py-16 md:py-24 relative overflow-hidden bg-gradient-to-b from-transparent to-green-50/30">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                
+                <!-- Images -->
+                <div class="relative h-[400px] md:h-[500px] flex items-center justify-center lg:justify-start reveal-item effect-slide-right order-2 lg:order-1">
+                    <div class="absolute w-[300px] md:w-[400px] h-[300px] md:h-[400px] border border-green-200 rounded-full animate-spin-slow opacity-50"></div>
+                    <div class="absolute w-[250px] md:w-[350px] h-[250px] md:h-[350px] bg-green-100 rounded-full blur-3xl opacity-50"></div>
+                    <div class="relative w-full max-w-md h-full flex items-center justify-center">
+                        <img src="piste1.png" class="absolute w-2/3 object-contain transform translate-x-12 translate-y-[-20px] rotate-[-5deg] drop-shadow-xl opacity-90 z-10 transition-transform duration-500 hover:z-30 hover:scale-110 hover:opacity-100" alt="پسته">
+                        <img src="piste.png" class="absolute w-2/3 object-contain transform -translate-x-10 translate-y-12 rotate-[5deg] drop-shadow-2xl z-20 transition-transform duration-500 hover:scale-105" alt="پسته 2">
+                        <div class="absolute top-0 right-0 md:top-10 bg-white/80 backdrop-blur-md p-3 md:p-4 rounded-2xl shadow-lg border border-white z-30 animate-float-clean">
+                            <div class="flex items-center gap-3">
+                                <span class="bg-green-500 text-white w-8 h-8 md:w-10 md:h-10 rounded-lg flex items-center justify-center text-lg"><i class="fa-solid fa-check"></i></span>
+                                <div>
+                                    <p class="font-bold text-gray-800 text-sm md:text-base">تضمین کیفیت</p>
+                                    <p class="text-[10px] md:text-xs text-gray-500">استاندارد صادراتی</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Content -->
+                <div class="space-y-6 md:space-y-8 order-1 lg:order-2 reveal-item effect-slide-left text-center md:text-right">
+                    <div>
+                        <span class="text-primary font-bold tracking-wider text-sm uppercase">درباره ما</span>
+                        <h2 class="text-3xl md:text-5xl font-black text-main mt-2 leading-tight">
+                            چرا انتخاب <span class="text-primary relative inline-block">آروند
+                                <svg class="absolute w-full h-3 bottom-1 left-0 text-green-200 -z-10" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 5 Q 50 10 100 5" stroke="currentColor" stroke-width="8" fill="none" /></svg>
+                            </span> هوشمندانه‌ست؟
+                        </h2>
+                    </div>
+                    <p class="text-gray-500 text-base md:text-lg leading-7 md:leading-8 text-justify">
+                        ما در آروند، فقط کود و سم نمی‌فروشیم؛ ما راهکارهای جامع تغذیه‌ای ارائه می‌دهیم. با تکیه بر ۱۵ سال تجربه در باغات پسته رفسنجان و کرمان، فرمول‌هایی را توسعه داده‌ایم که دقیقاً متناسب با نیاز درختان شماست.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div class="flex gap-4 p-5 rounded-3xl bg-white border border-gray-100 shadow-sm hover:shadow-lg hover:border-primary/30 transition-all group text-right">
+                            <div class="w-12 h-12 bg-green-50 text-primary rounded-2xl flex items-center justify-center text-xl group-hover:bg-primary group-hover:text-white transition-colors shrink-0">
+                                <i class="fa-solid fa-flask"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg text-gray-800">فرمولاسیون خاص</h4>
+                                <p class="text-xs text-gray-400 mt-1">مخصوص خاک‌های شور</p>
+                            </div>
+                        </div>
+                         <div class="flex gap-4 p-5 rounded-3xl bg-white border border-gray-100 shadow-sm hover:shadow-lg hover:border-primary/30 transition-all group text-right">
+                            <div class="w-12 h-12 bg-blue-50 text-blue-500 rounded-2xl flex items-center justify-center text-xl group-hover:bg-blue-500 group-hover:text-white transition-colors shrink-0">
+                                <i class="fa-solid fa-user-doctor"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg text-gray-800">مشاوره تخصصی</h4>
+                                <p class="text-xs text-gray-400 mt-1">نسخه‌نویسی گیاهپزشک</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Consultation Process (Updated BG & Style) -->
+    <!-- Changed bg-main to a specialized gradient for better harmony -->
+    <section id="process" class="py-20 relative bg-gradient-to-br from-[#0f392b] to-[#0c2e22] overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: url('https://www.transparenttextures.com/patterns/cubes.png');"></div>
+        <div class="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-white to-transparent opacity-5"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-black text-white">مسیر سبز <span class="text-green-400">موفقیت</span></h2>
+                <p class="text-green-200/60 mt-4 text-sm md:text-base">از آزمایش خاک تا برداشت محصول، قدم به قدم کنار شما هستیم</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-12 md:gap-8 relative">
+                <!-- Connecting Line (Desktop) -->
+                <div class="hidden md:block absolute top-12 right-0 w-full h-1 bg-gradient-to-l from-transparent via-green-500/50 to-transparent border-t border-dashed border-white/20"></div>
+                
+                <!-- Step 1 -->
+                <div class="relative group">
+                    <div class="w-24 h-24 mx-auto bg-[#1a4a3a] border-4 border-[#2d5e4e] rounded-full flex items-center justify-center relative z-10 group-hover:border-green-500 transition-all duration-500 shadow-[0_0_30px_rgba(0,165,80,0.2)] group-hover:shadow-[0_0_40px_rgba(0,255,100,0.4)] group-hover:scale-110">
+                        <i class="fa-solid fa-microscope text-3xl text-green-200 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div class="text-center mt-6">
+                        <h3 class="text-xl font-bold text-white mb-2">۱. آنالیز و آزمایش</h3>
+                        <p class="text-sm text-green-100/50 leading-6 px-4">بررسی دقیق وضعیت خاک، آب و برگ برای تشخیص کمبودها.</p>
+                    </div>
+                </div>
+                <!-- Step 2 -->
+                <div class="relative group">
+                    <div class="w-24 h-24 mx-auto bg-[#1a4a3a] border-4 border-[#2d5e4e] rounded-full flex items-center justify-center relative z-10 group-hover:border-green-500 transition-all duration-500 shadow-[0_0_30px_rgba(0,165,80,0.2)] group-hover:shadow-[0_0_40px_rgba(0,255,100,0.4)] group-hover:scale-110">
+                        <i class="fa-solid fa-file-prescription text-3xl text-green-200 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div class="text-center mt-6">
+                        <h3 class="text-xl font-bold text-white mb-2">۲. تجویز نسخه</h3>
+                        <p class="text-sm text-green-100/50 leading-6 px-4">ارائه برنامه غذایی و کودی اختصاصی توسط متخصصین.</p>
+                    </div>
+                </div>
+                <!-- Step 3 -->
+                <div class="relative group">
+                    <div class="w-24 h-24 mx-auto bg-[#1a4a3a] border-4 border-[#2d5e4e] rounded-full flex items-center justify-center relative z-10 group-hover:border-green-500 transition-all duration-500 shadow-[0_0_30px_rgba(0,165,80,0.2)] group-hover:shadow-[0_0_40px_rgba(0,255,100,0.4)] group-hover:scale-110">
+                        <i class="fa-solid fa-tree text-3xl text-green-200 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div class="text-center mt-6">
+                        <h3 class="text-xl font-bold text-white mb-2">۳. افزایش عملکرد</h3>
+                        <p class="text-sm text-green-100/50 leading-6 px-4">بهبود کیفیت محصول و افزایش تناژ در زمان برداشت.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                 <a href="contact.html" class="inline-flex items-center gap-2 border border-green-500 text-green-400 px-8 py-3 rounded-full hover:bg-green-500 hover:text-white transition-all font-bold">
+                    شروع مشاوره
+                    <i class="fa-solid fa-chevron-left text-xs"></i>
+                 </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Banner (Popping out Image) -->
+    <section class="py-20 md:py-32">
+        <div class="container mx-auto px-6">
+            <div class="relative w-full bg-gradient-to-r from-green-600 to-green-500 rounded-[2rem] md:rounded-[3rem] p-8 md:p-12 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-8 md:gap-0 mt-10 md:mt-0">
+                <!-- Patterns -->
+                <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 20px 20px;"></div>
+                
+                <div class="relative z-10 text-white space-y-3 text-center md:text-right w-full md:w-1/2">
+                    <h2 class="text-3xl md:text-4xl font-black">دانلود کاتالوگ ۱۴۰۳</h2>
+                    <p class="text-green-100 text-base md:text-lg">لیست کامل محصولات + جدول اختلاط سموم</p>
+                    <div class="pt-4">
+                        <a href="#" class="inline-flex bg-white text-green-600 font-bold py-3 md:py-4 px-8 md:px-10 rounded-2xl shadow-lg hover:shadow-xl hover:scale-105 transition-all items-center gap-3">
+                           <span>دانلود مستقیم</span>
+                           <i class="fa-solid fa-cloud-arrow-down text-xl"></i>
+                       </a>
+                    </div>
+                </div>
+                
+                <!-- Image Float (Redesigned to Pop Out) -->
+                <!-- Note: md:-mt-24 pulls it up, md:w-96 makes it bigger -->
+                <div class="relative w-full md:w-1/2 flex justify-center md:justify-end mt-8 md:mt-0 md:-mr-10 z-20">
+                     <img src="cat.png" class="w-64 md:w-[450px] object-contain transform md:-mt-32 md:-translate-y-10 rotate-12 drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)] transition-all duration-500 hover:rotate-6 hover:scale-105" alt="Catalog">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-16 md:py-24 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12 md:mb-16">
+                <span class="text-primary font-bold text-sm tracking-widest uppercase">محصولات برتر</span>
+                <h2 class="text-3xl md:text-4xl font-black text-main mt-2">پیشنهادات ویژه فصل</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-[2rem] p-4 cursor-pointer group hover:-translate-y-2 transition-transform duration-300 shadow-sm hover:shadow-xl border border-transparent hover:border-green-200" onclick="openProductModal(8)">
+                    <div class="aspect-square bg-gray-50 rounded-[1.5rem] flex items-center justify-center relative overflow-hidden mb-4">
+                        <div class="absolute inset-0 bg-green-100 rounded-full blur-2xl opacity-0 group-hover:opacity-50 transition-opacity"></div>
+                        <img src="image/ocean.png" class="w-3/4 object-contain drop-shadow-md group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="px-2">
+                        <h3 class="font-black text-gray-800 text-lg group-hover:text-primary transition-colors">فولیامل اوشن</h3>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="text-xs text-gray-500">کود مایع</span>
+                            <span class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 group-hover:bg-primary group-hover:text-white transition-colors">
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white rounded-[2rem] p-4 cursor-pointer group hover:-translate-y-2 transition-transform duration-300 shadow-sm hover:shadow-xl border border-transparent hover:border-green-200" onclick="openProductModal(8)">
+                      <div class="aspect-square bg-gray-50 rounded-[1.5rem] flex items-center justify-center relative overflow-hidden mb-4">
+                        <img src="image/i2.png" class="w-3/4 object-contain drop-shadow-md group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="px-2">
+                        <h3 class="font-black text-gray-800 text-lg group-hover:text-primary transition-colors">آفت‌کش پسیل</h3>
+                          <div class="flex justify-between items-center mt-2">
+                            <span class="text-xs text-gray-500">سموم</span>
+                            <span class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 group-hover:bg-primary group-hover:text-white transition-colors">
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Card 3 -->
+                 <div class="bg-white rounded-[2rem] p-4 cursor-pointer group hover:-translate-y-2 transition-transform duration-300 shadow-sm hover:shadow-xl border border-transparent hover:border-green-200" onclick="openProductModal(8)">
+                    <div class="aspect-square bg-gray-50 rounded-[1.5rem] flex items-center justify-center relative overflow-hidden mb-4">
+                       <img src="image/i3.png" class="w-3/4 object-contain drop-shadow-md group-hover:scale-110 transition-transform duration-500">
+                   </div>
+                   <div class="px-2">
+                       <h3 class="font-black text-gray-800 text-lg group-hover:text-primary transition-colors">کود دامی</h3>
+                        <div class="flex justify-between items-center mt-2">
+                           <span class="text-xs text-gray-500">ارگانیک</span>
+                           <span class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 group-hover:bg-primary group-hover:text-white transition-colors">
+                               <i class="fa-solid fa-arrow-left"></i>
+                           </span>
+                       </div>
+                   </div>
+               </div>
+                <!-- Card 4 -->
+                <div class="bg-white rounded-[2rem] p-4 cursor-pointer group hover:-translate-y-2 transition-transform duration-300 shadow-sm hover:shadow-xl border border-transparent hover:border-green-200" onclick="openProductModal(8)">
+                    <div class="aspect-square bg-gray-50 rounded-[1.5rem] flex items-center justify-center relative overflow-hidden mb-4">
+                        <div class="absolute top-2 right-2 bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded">HOT</div>
+                       <img src="image/i4.png" class="w-3/4 object-contain drop-shadow-md group-hover:scale-110 transition-transform duration-500">
+                   </div>
+                   <div class="px-2">
+                       <h3 class="font-black text-gray-800 text-lg group-hover:text-primary transition-colors">فروت ست</h3>
+                        <div class="flex justify-between items-center mt-2">
+                           <span class="text-xs text-gray-500">تقویتی</span>
+                           <span class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 group-hover:bg-primary group-hover:text-white transition-colors">
+                               <i class="fa-solid fa-arrow-left"></i>
+                           </span>
+                       </div>
+                   </div>
+               </div>
+            </div>
+            
+            <div class="text-center">
+                <a href="product.html" class="inline-block text-gray-400 hover:text-primary font-bold transition-colors border-b-2 border-transparent hover:border-primary pb-1">مشاهده آرشیو کامل</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Restored Layout + Green Color) -->
+    <div class="relative w-full pt-20">
+         <!-- Desktop Footer -->
+         <div class="hidden md:block relative pb-16 overflow-hidden">
+            <!-- This shapes the footer exactly as requested -->
+            <div class="absolute bottom-0 left-0 w-1/2 h-[120%] bg-overlay-shape -z-10 rounded-tr-[150px] translate-y-20"></div>
+            
+            <footer class="ml-auto mr-0 w-[92%] lg:w-[90%] bg-green-footer-gradient text-white rounded-l-[100px] shadow-2xl relative z-10 py-16 px-12 lg:px-24">
+                <div class="grid grid-cols-12 gap-12">
+                    <div class="col-span-5 text-right border-l border-white/10 pl-12">
+                        <div class="flex flex-col items-start">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-20 h-20 bg-white/10 backdrop-blur-sm rounded-2xl flex items-center justify-center border border-white/10 shadow-lg">
+                                    <img src="logo.png" class="w-12 h-12 object-contain brightness-0 invert">
+                                </div>
+                                <div>
+                                    <h2 class="text-4xl font-black tracking-tight">آروند</h2>
+                                    <p class="text-green-200 text-sm font-bold tracking-widest mt-1">ARMAGHAN SABZ ARVAND</p>
+                                </div>
+                            </div>
+                            <p class="text-white/80 leading-8 text-justify text-sm font-light">
+                                شرکت ارمغان سبز آروند با هدف ارتقای کیفی محصولات کشاورزی و باغی، با تکیه بر دانش روز و تکنولوژی‌های نوین، محصولاتی با بالاترین استانداردها را عرضه می‌نماید.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-span-7 flex flex-col justify-center">
+                         <div class="bg-white/10 backdrop-blur-md rounded-[3rem] p-10 border border-white/10">
+                            <div class="flex items-center justify-between gap-8">
+                                <div>
+                                    <h4 class="font-bold text-xl mb-2 text-white">نیاز به مشاوره دارید؟</h4>
+                                    <p class="text-white/70 text-sm">کارشناسان ما آماده پاسخگویی به سوالات شما هستند.</p>
+                                </div>
+                                <a href="contact.html" class="group bg-white text-primary px-8 py-4 rounded-2xl font-black text-xl flex items-center gap-3 hover:scale-105 transition-all shadow-lg whitespace-nowrap">
+                                    <span class="dir-ltr">درخواست مشاوره</span>
+                                    <i class="fa-solid fa-phone-flip animate-tada"></i>
+                                </a>
+                            </div>
+                             <div class="flex gap-4 mt-8 pt-8 border-t border-white/10">
+                                <a href="#" class="h-12 w-12 rounded-xl bg-white/5 flex items-center justify-center hover:bg-white hover:text-primary transition-all"><i class="fa-brands fa-instagram text-xl"></i></a>
+                                <a href="#" class="h-12 w-12 rounded-xl bg-white/5 flex items-center justify-center hover:bg-white hover:text-primary transition-all"><i class="fa-brands fa-whatsapp text-xl"></i></a>
+                                <a href="#" class="h-12 w-12 rounded-xl bg-white/5 flex items-center justify-center hover:bg-white hover:text-primary transition-all"><i class="fa-brands fa-telegram text-xl"></i></a>
+                            </div>
+                         </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+        
+        <!-- Mobile Footer (Simple) -->
+        <footer class="md:hidden bg-green-footer-gradient pt-10 pb-24 px-6 text-center text-white rounded-t-[3rem] mt-10">
+            <img src="logo.png" class="w-16 mx-auto brightness-0 invert mb-4">
+            <h2 class="text-2xl font-black mb-6">آروند</h2>
+            <div class="flex justify-center gap-4 mb-6">
+                 <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center"><i class="fa-brands fa-instagram"></i></a>
+                 <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center"><i class="fa-brands fa-whatsapp"></i></a>
+                 <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center"><i class="fa-brands fa-telegram"></i></a>
+            </div>
+            <p class="text-xs text-white/50">© ۱۴۰۳ تمامی حقوق محفوظ است.</p>
+        </footer>
+    </div>
+
+    <!-- Scroll Top -->
+    <button id="scroll-top-btn" class="fixed bottom-24 md:bottom-10 left-6 md:left-10 z-40 w-12 h-12 bg-white text-main rounded-full shadow-xl flex items-center justify-center hover:bg-primary hover:text-white transition-all duration-300 opacity-0 pointer-events-none transform translate-y-4 border border-gray-100">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- REDESIGNED FAB (Support Button) -->
+    <!-- Fixed the clipping and added Telegram -->
+    <div class="fixed bottom-6 right-6 md:bottom-10 md:right-10 z-50 flex flex-col items-center gap-3" id="fab-container">
+        
+        <!-- Sub Buttons (Column Layout) -->
+        <div class="flex flex-col-reverse gap-3 items-center transition-all duration-300 ease-out transform translate-y-4 opacity-0 scale-95 pointer-events-none mb-2" id="sub-buttons">
+            
+            <a href="#" title="Instagram" class="w-12 h-12 bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white rounded-full shadow-lg flex items-center justify-center hover:scale-110 hover:shadow-xl transition-all">
+                <i class="fa-brands fa-instagram text-xl"></i>
+            </a>
+            
+            <a href="#" title="Telegram" class="w-12 h-12 bg-[#0088cc] text-white rounded-full shadow-lg flex items-center justify-center hover:scale-110 hover:shadow-xl transition-all">
+                <i class="fa-brands fa-telegram text-xl"></i>
+            </a>
+            
+            <a href="#" title="WhatsApp" class="w-12 h-12 bg-[#25D366] text-white rounded-full shadow-lg flex items-center justify-center hover:scale-110 hover:shadow-xl transition-all">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+            </a>
+
+            <a href="tel:09123456789" title="Call" class="w-12 h-12 bg-gray-700 text-white rounded-full shadow-lg flex items-center justify-center hover:scale-110 hover:shadow-xl transition-all">
+                <i class="fa-solid fa-phone text-lg"></i>
+            </a>
+        </div>
+
+        <!-- Main Toggle Button -->
+        <button id="fab-toggle" class="w-16 h-16 bg-primary text-white rounded-full shadow-[0_10px_30px_rgba(0,165,80,0.4)] flex items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95 relative z-50 ring-4 ring-white/50 backdrop-blur">
+            <div id="fab-icon-closed" class="absolute transition-all duration-300 text-2xl">
+                <i class="fa-solid fa-headset"></i>
+            </div>
+            <div id="fab-icon-open" class="absolute transition-all duration-300 opacity-0 rotate-180 scale-50 text-2xl">
+                <i class="fa-solid fa-xmark"></i>
+            </div>
+        </button>
+    </div>
+
+    <!-- COOLER PRODUCT MODAL -->
+    <div id="product-modal" class="fixed inset-0 z-[100] hidden items-center justify-center px-4">
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-md transition-opacity opacity-0" id="modal-backdrop"></div>
+        
+        <div id="modal-card" class="bg-white w-full max-w-5xl rounded-[2.5rem] shadow-2xl overflow-hidden relative z-10 opacity-0 scale-90 transition-all duration-500 flex flex-col md:flex-row h-[85vh] md:h-auto">
+            
+            <!-- Close Btn -->
+            <button onclick="closeProductModal()" class="absolute top-4 right-4 md:top-6 md:right-6 z-50 w-10 h-10 bg-white/50 hover:bg-white backdrop-blur text-black rounded-full flex items-center justify-center transition-all">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <!-- Image Side -->
+            <div class="w-full md:w-1/2 bg-gray-100 relative flex items-center justify-center p-8 overflow-hidden">
+                <!-- Animated Blob -->
+                <div class="absolute w-[150%] h-[150%] bg-gradient-to-tr from-green-200 to-transparent rounded-full blur-3xl animate-spin-slow opacity-60"></div>
+                <img id="modal-img" src="" class="relative z-10 max-h-[200px] md:max-h-[400px] object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-500">
+                <span id="modal-badge" class="absolute top-6 left-6 bg-black text-white px-4 py-2 rounded-full text-xs font-bold tracking-widest uppercase"></span>
+            </div>
+            <!-- Content Side -->
+            <div class="w-full md:w-1/2 p-6 md:p-12 flex flex-col h-full bg-white relative">
+                <div class="overflow-y-auto custom-scrollbar flex-1 pr-2">
+                    <span id="modal-cat" class="text-green-600 font-bold text-sm tracking-widest uppercase mb-2 block"></span>
+                    <h2 id="modal-title" class="text-2xl md:text-4xl font-black text-gray-900 mb-6 leading-tight"></h2>
+                    
+                    <div class="bg-green-50 rounded-2xl p-6 mb-6 border border-green-100">
+                        <p class="text-gray-700 text-sm leading-relaxed text-justify whitespace-pre-line font-medium" id="modal-desc"></p>
+                    </div>
+                    <!-- Specs Grid -->
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="flex items-center gap-3">
+                             <div class="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-gray-400"><i class="fa-solid fa-weight-hanging"></i></div>
+                             <div><p class="text-[10px] text-gray-400 font-bold uppercase">وزن</p><p class="font-bold text-sm">۵ کیلوگرم</p></div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                             <div class="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-gray-400"><i class="fa-solid fa-box-open"></i></div>
+                             <div><p class="text-[10px] text-gray-400 font-bold uppercase">بسته‌بندی</p><p class="font-bold text-sm">کارتن لمینت</p></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4 pt-4 border-t border-gray-100">
+                    <button class="w-full bg-primary hover:bg-green-700 text-white font-black text-lg py-4 rounded-xl shadow-xl shadow-green-500/20 transition-all flex items-center justify-center gap-3 group">
+                        <span>ثبت سفارش</span>
+                        <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
